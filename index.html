@@ -73,10 +73,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </section></div><div id="toast" hidden></div>
 <div id="sh" class="sheet" onclick="if(event.target===this)this.hidden=true" hidden></div>
 <script>
+const SUPABASE_URL="https://gnkhrthiciekyddawswk.supabase.co";
+const SUPABASE_KEY="sb_publishable_FXPmn9SrOdnBWMbkmS9iBw_fOFVkhdB";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const guestId=(()=>{let id=localStorage.getItem("chismisan_guest_id");if(!id){id=crypto.randomUUID();localStorage.setItem("chismisan_guest_id",id)}return id})();
 const $=s=>document.querySelector(s),R=Math.random,pick=a=>a[R()*a.length|0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#7c6cf0","#c2447f","#1a8aa3","#2a9461"],PAL=["#7c6cf0","#d0508f","#1f98b3"];
 const HM=["Allen Ansay","Anthony Constantino","Bela Arcal","Daniela Stranner","Eugene Reggio","Gehlee Dangca","Jeo Ong","Lans Nagal","Lexi Gonzales","Lorelaine Sañosa","Mikee Quintos","Nathan Garcia","Primo Alterado","Race Matias","Raheel Bhyria","Ronnie Pasamba","Shea Valerio","Victoria Vargas","Winwyn Marquez"];
-const NET={"Allen Ansay":"Kapuso","Anthony Constantino":"Kapuso","Bela Arcal":"Kapuso","Lans Nagal":"Kapuso","Lexi Gonzales":"Kapuso","Mikee Quintos":"Kapuso","Raheel Bhyria":"Kapuso","Ronnie Pasamba":"Kapuso","Winwyn Marquez":"Kapuso","Gehlee Dangca":"Kapamilya","Jeo Ong":"Kapamilya","Shea Valerio":"Kapamilya","Primo Alterado":"Kapamilya","Nathan Garcia":"Kapamilya","Daniela Stranner":"Kapamilya","Lorelaine Sañosa":"Kapamilya","Eugene Reggio":"Kapamilya","Victoria Vargas":"Kapamilya","Race Matias":"Kapamilya"};let flt="all";const ROOMS=[{id:"general",n:"General",f:"",g:1,c:150+(R()*300|0),i:0},...HM.map((n,i)=>({id:"h"+i,n,f:n.split(" ")[0],c:20+(R()*260|0),i:i+1,net:NET[n]}))];
+const NET={"Allen Ansay":"Kapuso","Anthony Constantino":"Kapuso","Bela Arcal":"Kapuso","Lans Nagal":"Kapuso","Lexi Gonzales":"Kapuso","Mikee Quintos":"Kapuso","Raheel Bhyria":"Kapuso","Ronnie Pasamba":"Kapuso","Winwyn Marquez":"Kapuso","Gehlee Dangca":"Kapamilya","Jeo Ong":"Kapamilya","Shea Valerio":"Kapamilya","Primo Alterado":"Kapamilya","Nathan Garcia":"Kapamilya","Daniela Stranner":"Kapamilya","Lorelaine Sañosa":"Kapamilya","Eugene Reggio":"Kapamilya","Victoria Vargas":"Kapamilya","Race Matias":"Kapamilya"};let flt="all";const ROOMS=[{id:"general",n:"General",f:"",g:1,c:0,i:0},...HM.map((n,i)=>({id:"h"+i,n,f:n.split(" ")[0],c:0,i:i+1,net:NET[n]}))];
 let me="",mode="text",room=null,mem=[],mute=new Set(),T=[],stream=null,channel=null;
 const later=(f,ms)=>T.push(setTimeout(f,ms)),clr=()=>{T.forEach(clearTimeout);T=[]};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(),bg=i=>PAL[i%3];
