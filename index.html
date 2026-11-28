@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="0 0 64 54"><path d="M8 4h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H32L18 50V38H8a6 6 0 0 1-6-6V10A6 6 0 0 1 8 4z" fill="#8b5cf6" stroke="#fff" stroke-width="3"/><path d="M32 11l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#22d3ee"/></symbol></svg>
 <div class="app">
-<div class="top"><button class="logo" onclick="home()"><svg width="38" height="32"><use href="#eye"/></svg><span>Chismisan <b>Hub</b></span></button><div class="pill"><i></i>Demo mode</div></div>
+<div class="top"><button class="logo" onclick="home()"><svg width="38" height="32"><use href="#eye"/></svg><span>Chismisan <b>Hub</b></span></button><div class="pill"><i></i>Live rooms</div></div>
 <main id="home" class="card">
 <h1>Chismisan Hub</h1><p class="tg">Meet. Chika. Connect.</p><div class="notoff"><b>Not official.</b> Chismisan Hub is a fan-made community. It is not affiliated with, endorsed by, or connected to ABS-CBN, Pinoy Big Brother, or any housemate.</div><h2 style="margin:16px 0 4px;font-size:22px">Pick your bias. Join the room.</h2>
 <p class="mut">Choose who you support to join their fan room, or meet everyone in General. Group chat, not 1-on-1.</p>
@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <p><label><input type="checkbox" id="a18" style="width:auto"> I am 18 or older.</label></p>
 <input id="sr" placeholder="Search a name" oninput="rr()" aria-label="Search a name" style="max-width:340px"><div style="margin:4px 0"><button class="chip on" id="f-all" onclick="sf('all')">All</button> <button class="chip" id="f-Kapuso" onclick="sf('Kapuso')">Kapuso</button> <button class="chip" id="f-Kapamilya" onclick="sf('Kapamilya')">Kapamilya</button></div><small class="mut">Network labels come from public reports and can change.</small>
 <div id="grid" class="hg"></div>
-<div class="rules"><p><span class="age">18+</span><b>You must be 18 or older</b></p><p>Be respectful: no bashing, harassment, hate speech or nudity</p><p>Never share personal information</p><p class="mut" style="font-size:13px;margin-top:12px">Demo build: room chat is simulated. Video uses Jitsi group rooms.</p></div>
+<div class="rules"><p><span class="age">18+</span><b>You must be 18 or older</b></p><p>Be respectful: no bashing, harassment, hate speech or nudity</p><p>Never share personal information</p><p class="mut" style="font-size:13px;margin-top:12px">Live guest chat and room presence. Video uses Jitsi group rooms.</p></div>
 </main>
 <section id="room" class="rg" hidden>
 <div class="rail" id="rail"></div>
@@ -81,7 +81,7 @@ const FN=["Mika","JayR","Cams","Dennis","Aira","Bryle","Kimmy","Zed","Tin","Lanc
 const FAN=["Hi mga ka-{n}! 👋","Sino nanonood ngayon?","Kumusta kayo?","Good vibes lang tayo dito 💙❤️","Taga-saan kayo?","Support lang kay {n}!","Hello, first time ko dito!","Pa-vote tayo mamaya ha","Ang saya ng room na ‘to 😄","Welcome sa mga bago!"];
 const GEN=["Hello everyone! 👋","Sino nanonood ngayon?","Taga-saan kayo?","Anong bias niyo?","Good vibes lang tayo 💙❤️","Welcome sa mga bago!","Kumusta kayo?","Ang saya dito 😄"];
 const REPL=["Hello! 👋","Welcome sa room!","Oo nga! 😄","Haha same!","Nice, welcome!"];
-let me="",mode="text",room=null,mem=[],mute=new Set(),T=[],stream=null;
+let me="",mode="text",room=null,mem=[],mute=new Set(),T=[],stream=null,channel=null;
 const later=(f,ms)=>T.push(setTimeout(f,ms)),clr=()=>{T.forEach(clearTimeout);T=[]};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(),bg=i=>PAL[i%3];
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
@@ -97,27 +97,29 @@ function fm(m,t){$("#log").insertAdjacentHTML("beforeend",`<div class="s"><butto
 async function join(id,sw){
  const n=sw?me:$("#nick").value.trim();
  if(!n||(!sw&&!$("#a18").checked))return toast("Enter a nickname and confirm you’re 18 or older first.");
- me=n;clr();room=ROOMS.find(r=>r.id===id);mute=new Set();
- mem=[...FN].sort(()=>R()-.5).slice(0,6+(R()*3|0)).map(x=>({n:x,i:R()*3|0}));
+ me=n;clr();if(channel){await sb.removeChannel(channel);channel=null}
+ room=ROOMS.find(r=>r.id===id);mute=new Set();mem=[];
  $("#home").hidden=true;$("#room").hidden=false;
- $("#rt").textContent=room.g?"🌐 General":"Fans of "+room.n;$("#rc").textContent="· "+(room.net?room.net+" · ":"")+room.c+" online (demo)";
+ $("#rt").textContent=room.g?"🌐 General":"Fans of "+room.n;$("#rc").textContent="· Connecting…";
  $("#log").innerHTML="";rail();members();
- sys(`<h3>Welcome to ${room.g?"General":"Fans of "+esc(room.n)}</h3>${room.g?"Meet fans of every housemate.":"Meet other fans of "+esc(room.f)+"."} Be respectful, and never share personal information.`);
+ sys("<h3>Welcome to "+(room.g?"General":"Fans of "+esc(room.n))+"</h3>Live guest room. Be respectful and never share personal information.");
  if(mode==="video"){
    const roomSlug=room.g?"pbb-chismisan-general":"pbb-chismisan-"+room.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-   $("#tiles").hidden=true;
-   $("#jitsi").hidden=false;
-   $("#jitsi").innerHTML=`<iframe allow="camera; microphone; fullscreen; display-capture; autoplay" src="https://meet.jit.si/${roomSlug}#config.prejoinPageEnabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=false&userInfo.displayName=${encodeURIComponent(me)}" title="Group video call"></iframe>`;
-   sys("Group video call opened. This is a public demo room—avoid sharing private information.");
- } else { $("#jitsi").hidden=true; $("#jitsi").innerHTML=""; tiles(); }
- later(tick,1200);
+   $("#tiles").hidden=true;$("#jitsi").hidden=false;
+   $("#jitsi").innerHTML='<iframe allow="camera; microphone; fullscreen; display-capture; autoplay" src="https://meet.jit.si/'+roomSlug+'#config.prejoinPageEnabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=false&userInfo.displayName='+encodeURIComponent(me)+'" title="Group video call"></iframe>';
+   sys("Group video is provided by Jitsi. Rooms are public; avoid private information.");
+ }else{$("#jitsi").hidden=true;$("#jitsi").innerHTML="";tiles()}
+ const roomId=room.id;
+ const {data:msgs,error}=await sb.from("room_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:true}).limit(100);
+ if(error){sys("Connection error: "+esc(error.message));return}
+ (msgs||[]).forEach(m=>{if(m.guest_id===guestId)$("#log").insertAdjacentHTML("beforeend",'<div class="y">'+esc(m.body)+'</div>');else fm({n:m.nickname,i:0},m.body)});
+ channel=sb.channel("room:"+roomId,{config:{presence:{key:guestId}}});
+ channel.on("postgres_changes",{event:"INSERT",schema:"public",table:"room_messages",filter:"room_id=eq."+roomId},payload=>{const m=payload.new;if(m.guest_id===guestId)return;fm({n:m.nickname,i:0},m.body)}).on("presence",{event:"sync"},()=>{const state=channel.presenceState();mem=Object.values(state).flat().filter(p=>p.guest_id!==guestId).map((p,i)=>({n:p.nickname||"Guest",i}));$("#rc").textContent="· "+(mem.length+1)+" online";members();tiles()}).subscribe(async status=>{if(status==="SUBSCRIBED"){await channel.track({guest_id:guestId,nickname:me,joined_at:new Date().toISOString()});$("#rc").textContent="· Live";sys("Connected to live room.")}});
 }
-function tick(){if(!room)return;const a=mem.filter(m=>!mute.has(m.n));if(a.length)fm(pick(a),pick(room.g?GEN:FAN).replace("{n}",room.f));
- if(R()<.15){const o=mem.splice(R()*mem.length|0,1)[0],nw=FN.find(x=>!mem.some(m=>m.n===x)&&x!==o.n);sys(o.n+" left the room.");mem.push({n:nw,i:R()*3|0});sys(nw+" joined the room.");members();tiles()}
- later(tick,2500+R()*4500)}
-function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";$("#log").insertAdjacentHTML("beforeend",`<div class="y">${esc(t)}</div>`);sc();if(R()<.5){const a=mem.filter(m=>!mute.has(m.n));if(a.length)later(()=>room&&fm(pick(a),pick(REPL)),1200+R()*1800)}}
+function tick(){}
+async function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";const {error}=await sb.from("room_messages").insert({room_id:room.id,guest_id:guestId,nickname:me,body:t});if(error){toast("Message failed to send.");i.value=t}}
 function mm(n){$("#sh").innerHTML=`<div class="sbox"><b>${esc(n)}</b><button class="li" onclick="$('#sh').hidden=true;toast('Report sent. Moderators will review it.')">🚩 Report</button><button class="li" onclick="mute.add('${n}');$('#sh').hidden=true;toast('${n} muted.')">🔇 Mute</button><button class="li" onclick="$('#sh').hidden=true">Cancel</button></div>`;$("#sh").hidden=false}
-function leave(){clr();room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#jitsi").hidden=true;$("#jitsi").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
+async function leave(){clr();if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#jitsi").hidden=true;$("#jitsi").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
 const home=leave;
 function memS(){$("#sh").innerHTML=`<div class="sbox"><b>Online · ${mem.length+1}</b>${mem.map(m=>`<button class="li" onclick="mm('${m.n}')">● ${esc(m.n)}</button>`).join("")}</div>`;$("#sh").hidden=false}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sh").hidden=true});
