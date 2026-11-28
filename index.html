@@ -49,55 +49,55 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 @media(max-width:760px){.app{padding:10px}.card{padding:16px}.rg{grid-template-columns:1fr;height:auto;gap:8px}.rail{flex-direction:row;overflow-x:auto}.rail .ra{flex:none}.mem{display:none}.mb{display:inline-block}.mainc{height:calc(100dvh - 160px);min-height:420px}.hg{grid-template-columns:1fr}.tiles{display:flex;overflow-x:auto}.vt{flex:none;width:112px;height:84px}.modes .m{flex:1;padding:12px 8px}#nick,#sr{max-width:none!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 :root[data-theme="dark"]{--bg:#14151b;--card:#1c1d26;--ink:#ecebf3;--mut:#9a99ad;--line:#2d2e3b;--acc:#8b7cf6;--acc-ink:#14151b;--soft:#272546;--bubble:#272836;--warn:#2a1f2c;--ok:#1b2b24;color-scheme:dark} :root[data-theme="light"]{color-scheme:light}
-/* Responsive layout fixes */
-@media (max-width: 760px) {
-  html, body { width:100%; overflow-x:hidden; }
-  .app { width:100%; max-width:none; padding:8px; }
-  .top { flex-wrap:wrap; margin-bottom:8px; }
-  .logo { font-size:19px; gap:6px; }
-  .logo svg { width:32px; height:28px; }
-  .top > div { gap:5px!important; }
-  .pill { padding:4px 8px; font-size:12px; max-width:112px; overflow:hidden; white-space:nowrap; }
-  .rg { display:flex; flex-direction:column; height:calc(100dvh - 108px); min-height:0; gap:7px; }
-  .rail { flex-direction:row; gap:7px; overflow-x:auto; overflow-y:hidden; padding:4px 3px 7px; scrollbar-width:thin; flex:0 0 auto; }
-  .rail .ra { width:42px; height:42px; font-size:14px; }
-  .mainc { flex:1; height:auto; min-height:0; overflow:hidden; gap:7px; }
-  .rh { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:6px; font-size:16px; align-items:center; }
-  #rt { min-width:0; overflow-wrap:anywhere; }
-  #rc { grid-column:1; grid-row:2; font-size:12px; }
-  .rh .chip { padding:6px 10px; min-height:34px; font-size:13px; }
-  .safe { padding:7px 9px; font-size:12px; line-height:1.35; }
-  .daily-wrap { width:100%; height:auto; min-height:0; flex:1; display:flex; flex-direction:column; }
-  .daily-wrap[hidden] { display:none; }
-  #videoNotice { font-size:13px; line-height:1.35; padding:7px; overflow-wrap:anywhere; }
-  .video-grid { flex:1; min-height:120px; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:5px; padding:5px; }
-  .video-box { min-height:110px; }
-  .video-controls { margin:0; padding:5px; gap:5px; }
-  .video-controls button { font-size:13px; padding:7px 9px; }
-  .log { flex:1; min-height:80px; padding:10px!important; overflow-y:auto; }
-  .bar { flex:0 0 48px; height:48px!important; gap:6px; }
-  .bar input { min-width:0; padding:10px 12px; font-size:15px; }
-  .snd { flex:0 0 46px; width:46px; }
-  .mem { display:none; }
-  #home { margin:4px auto; }
-  .hg { grid-template-columns:1fr; }
+
+/* Clean mobile-first room layout */
+@media(max-width:760px){
+ html,body{height:100%;overflow-x:hidden}
+ .app{width:100%;max-width:none;padding:7px}
+ .top{gap:5px;margin:0 0 7px;align-items:center}
+ .logo{font-size:18px;padding:2px;gap:5px;white-space:nowrap}
+ .logo svg{width:30px;height:26px}
+ .top>div{gap:5px!important}
+ #themeSelect{font-size:12px;padding:4px 7px!important}
+ .pill{font-size:11px;padding:4px 7px;max-width:100px;white-space:nowrap}
+ .rg{display:flex;flex-direction:column;height:calc(100dvh - 65px);min-height:0;gap:5px}
+ .rail{display:flex;flex-direction:row;flex:0 0 48px;gap:7px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 6px;scrollbar-width:none}
+ .rail::-webkit-scrollbar{display:none}
+ .rail .ra{flex:0 0 40px;width:40px;height:40px;font-size:13px}
+ .mainc{display:flex;flex:1;min-height:0;height:auto;overflow:hidden;gap:6px}
+ .rh{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 6px;flex:0 0 auto;font-size:15px}
+ #rt{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+ #rc{grid-column:1;grid-row:2;font-size:12px}
+ .rh .chip{grid-column:2;grid-row:1/3;padding:5px 9px;min-height:32px;font-size:12px}
+ .safe{flex:0 0 auto;padding:7px 9px;font-size:11.5px;line-height:1.35}
+ #tiles{flex:0 0 auto;max-height:90px}
+ .daily-wrap{display:flex;flex-direction:column;flex:0 0 auto;height:auto;max-height:31dvh;min-height:160px;width:100%;overflow:hidden}
+ #videoNotice{flex:0 0 auto;padding:6px 8px;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+ .video-grid{flex:1;min-height:60px;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px}
+ .video-box{min-height:75px}
+ .video-controls{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:5px}
+ .video-controls button{font-size:12px;padding:6px 8px}
+ .log{flex:1 1 0;min-height:65px;max-height:none;padding:9px!important;overflow:auto}
+ .bar{flex:0 0 46px;height:46px!important;gap:6px}
+ .bar input{min-width:0;font-size:14px;padding:9px 11px}
+ .snd{flex:0 0 44px;width:44px}
+ .mem{display:none}
 }
-@media (max-width: 420px) {
-  .app { padding:6px; }
-  .logo { font-size:17px; }
-  .top .chip { font-size:12px; }
-  .rail .ra { width:38px; height:38px; }
-  .rh { font-size:15px; }
-  .safe { font-size:11.5px; }
-  .bar { flex-basis:45px; height:45px!important; }
-  .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .video-box { min-height:95px; }
-}
-@media (min-width:761px) {
-  .rg { height:calc(100dvh - 88px); min-height:520px; }
-  .mainc { overflow:hidden; }
-  .daily-wrap { height:auto; flex:1; min-height:280px; }
-  .log { flex:1; min-height:120px; }
+@media(max-width:420px){
+ .app{padding:5px}
+ .logo{font-size:16px}
+ .logo svg{width:27px}
+ .top .chip{font-size:11px}
+ .pill{max-width:88px}
+ .rail{flex-basis:44px}
+ .rail .ra{flex-basis:36px;width:36px;height:36px}
+ .rh{font-size:14px}
+ .safe{font-size:11px}
+ .daily-wrap{max-height:28dvh;min-height:145px}
+ .video-box{min-height:68px}
+ .video-controls button{font-size:11px;padding:5px 7px}
+ .bar{flex-basis:43px;height:43px!important}
+ .snd{flex-basis:41px;width:41px}
 }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="0 0 64 54"><path d="M8 4h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H32L18 50V38H8a6 6 0 0 1-6-6V10A6 6 0 0 1 8 4z" fill="#8b5cf6" stroke="#fff" stroke-width="3"/><path d="M32 11l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#22d3ee"/></symbol></svg>
