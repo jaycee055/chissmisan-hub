@@ -48,7 +48,58 @@ input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:760px){.app{padding:10px}.card{padding:16px}.rg{grid-template-columns:1fr;height:auto;gap:8px}.rail{flex-direction:row;overflow-x:auto}.rail .ra{flex:none}.mem{display:none}.mb{display:inline-block}.mainc{height:calc(100dvh - 160px);min-height:420px}.hg{grid-template-columns:1fr}.tiles{display:flex;overflow-x:auto}.vt{flex:none;width:112px;height:84px}.modes .m{flex:1;padding:12px 8px}#nick,#sr{max-width:none!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-:root[data-theme="dark"]{--bg:#14151b;--card:#1c1d26;--ink:#ecebf3;--mut:#9a99ad;--line:#2d2e3b;--acc:#8b7cf6;--acc-ink:#14151b;--soft:#272546;--bubble:#272836;--warn:#2a1f2c;--ok:#1b2b24;color-scheme:dark} :root[data-theme="light"]{color-scheme:light}</style></head><body>
+:root[data-theme="dark"]{--bg:#14151b;--card:#1c1d26;--ink:#ecebf3;--mut:#9a99ad;--line:#2d2e3b;--acc:#8b7cf6;--acc-ink:#14151b;--soft:#272546;--bubble:#272836;--warn:#2a1f2c;--ok:#1b2b24;color-scheme:dark} :root[data-theme="light"]{color-scheme:light}
+/* Responsive layout fixes */
+@media (max-width: 760px) {
+  html, body { width:100%; overflow-x:hidden; }
+  .app { width:100%; max-width:none; padding:8px; }
+  .top { flex-wrap:wrap; margin-bottom:8px; }
+  .logo { font-size:19px; gap:6px; }
+  .logo svg { width:32px; height:28px; }
+  .top > div { gap:5px!important; }
+  .pill { padding:4px 8px; font-size:12px; max-width:112px; overflow:hidden; white-space:nowrap; }
+  .rg { display:flex; flex-direction:column; height:calc(100dvh - 108px); min-height:0; gap:7px; }
+  .rail { flex-direction:row; gap:7px; overflow-x:auto; overflow-y:hidden; padding:4px 3px 7px; scrollbar-width:thin; flex:0 0 auto; }
+  .rail .ra { width:42px; height:42px; font-size:14px; }
+  .mainc { flex:1; height:auto; min-height:0; overflow:hidden; gap:7px; }
+  .rh { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:6px; font-size:16px; align-items:center; }
+  #rt { min-width:0; overflow-wrap:anywhere; }
+  #rc { grid-column:1; grid-row:2; font-size:12px; }
+  .rh .chip { padding:6px 10px; min-height:34px; font-size:13px; }
+  .safe { padding:7px 9px; font-size:12px; line-height:1.35; }
+  .daily-wrap { width:100%; height:auto; min-height:0; flex:1; display:flex; flex-direction:column; }
+  .daily-wrap[hidden] { display:none; }
+  #videoNotice { font-size:13px; line-height:1.35; padding:7px; overflow-wrap:anywhere; }
+  .video-grid { flex:1; min-height:120px; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:5px; padding:5px; }
+  .video-box { min-height:110px; }
+  .video-controls { margin:0; padding:5px; gap:5px; }
+  .video-controls button { font-size:13px; padding:7px 9px; }
+  .log { flex:1; min-height:80px; padding:10px!important; overflow-y:auto; }
+  .bar { flex:0 0 48px; height:48px!important; gap:6px; }
+  .bar input { min-width:0; padding:10px 12px; font-size:15px; }
+  .snd { flex:0 0 46px; width:46px; }
+  .mem { display:none; }
+  #home { margin:4px auto; }
+  .hg { grid-template-columns:1fr; }
+}
+@media (max-width: 420px) {
+  .app { padding:6px; }
+  .logo { font-size:17px; }
+  .top .chip { font-size:12px; }
+  .rail .ra { width:38px; height:38px; }
+  .rh { font-size:15px; }
+  .safe { font-size:11.5px; }
+  .bar { flex-basis:45px; height:45px!important; }
+  .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .video-box { min-height:95px; }
+}
+@media (min-width:761px) {
+  .rg { height:calc(100dvh - 88px); min-height:520px; }
+  .mainc { overflow:hidden; }
+  .daily-wrap { height:auto; flex:1; min-height:280px; }
+  .log { flex:1; min-height:120px; }
+}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="0 0 64 54"><path d="M8 4h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H32L18 50V38H8a6 6 0 0 1-6-6V10A6 6 0 0 1 8 4z" fill="#8b5cf6" stroke="#fff" stroke-width="3"/><path d="M32 11l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#22d3ee"/></symbol></svg>
 <div class="app">
 <div class="top"><button class="logo" onclick="home()"><svg width="38" height="32"><use href="#eye"/></svg><span>Chismisan <b>Hub</b></span></button><div style="display:flex;gap:8px;align-items:center"><select id="themeSelect" aria-label="Theme" class="chip" style="padding:5px 10px" onchange="setTheme(this.value)"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><div class="pill"><i></i><span id="statusText">Ready</span></div></div></div>
@@ -122,13 +173,13 @@ async function join(id,sw){
  }else{$("#daily").hidden=true;$("#daily").innerHTML="";tiles()}
  const roomId=room.id;
  const {data:msgs,error}=await sb.from("room_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:true}).limit(100);
- if(error){sys("Connection error: "+esc(error.message));return}
+ if(error){sys("Chat connection failed. The Supabase room_messages table permissions (RLS) need to allow guests to read messages. Please check the database policies.");$("#statusText").textContent="Chat error";return}
  (msgs||[]).forEach(m=>{if(m.guest_id===guestId)$("#log").insertAdjacentHTML("beforeend",'<div class="y">'+esc(m.body)+'</div>');else fm({n:m.nickname,i:0},m.body)});
  channel=sb.channel("room:"+roomId,{config:{presence:{key:guestId}}});
  channel.on("postgres_changes",{event:"INSERT",schema:"public",table:"room_messages",filter:"room_id=eq."+roomId},payload=>{const m=payload.new;if(m.guest_id===guestId)return;fm({n:m.nickname,i:0},m.body)}).on("presence",{event:"sync"},()=>{const state=channel.presenceState();mem=Object.values(state).flat().filter(p=>p.guest_id!==guestId).map((p,i)=>({n:p.nickname||"Guest",i}));$("#rc").textContent="· "+(mem.length+1)+" online";members();tiles()}).subscribe(async status=>{if(status==="SUBSCRIBED"){await channel.track({guest_id:guestId,nickname:me,joined_at:new Date().toISOString()});$("#rc").textContent="· "+(Object.values(channel.presenceState()).flat().length||1)+" online";$("#statusText").textContent="Online";sys("Connected to live room.")}});
 }
 function tick(){}
-async function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";const {error}=await sb.from("room_messages").insert({room_id:room.id,guest_id:guestId,nickname:me,body:t});if(error){toast("Message failed to send.");i.value=t}}
+async function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";const {error}=await sb.from("room_messages").insert({room_id:room.id,guest_id:guestId,nickname:me,body:t});if(error){toast("Could not send. Supabase insert policy may be missing.");i.value=t}}
 async function reportUser(n){if(!room)return;const {error}=await sb.from("room_reports").insert({room_id:room.id,reporter_guest_id:guestId,reported_nickname:n,reason:"User report"});toast(error?"Report could not be sent.":"Report submitted.");$("#sh").hidden=true}
 function mm(n){$("#sh").innerHTML=`<div class="sbox"><b>${esc(n)}</b><button class="li" onclick="$('#sh').hidden=true;reportUser('${n}')">🚩 Report</button><button class="li" onclick="mute.add('${n}');$('#sh').hidden=true;toast('${n} muted.')">🔇 Mute</button><button class="li" onclick="$('#sh').hidden=true">Cancel</button></div>`;$("#sh").hidden=false}
 async function leave(){clr();$("#statusText").textContent="Ready";if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}leaveVideo();$("#daily").hidden=true;$("#daily").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
