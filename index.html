@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chismisan Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f8;--card:#fff;--ink:#1c1b25;--mut:#6b6a7c;--line:#e2e1ea;--acc:#6d5ef0;--acc-ink:#fff;--soft:#eeecfb;--bubble:#ecebf4;--me:#6d5ef0;--me-ink:#fff;--warn:#fbeef5;--ok:#e8f6ef;--grn:#2fa56f;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#14151b;--card:#1c1d26;--ink:#ecebf3;--mut:#9a99ad;--line:#2d2e3b;--acc:#8b7cf6;--acc-ink:#14151b;--soft:#272546;--bubble:#272836;--warn:#2a1f2c;--ok:#1b2b24}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.app{max-width:1040px;margin:0 auto;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px}.logo b{color:var(--acc)}
+.pill{font-size:13px;font-weight:600;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px}.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+#home{max-width:880px;margin:12px auto;text-align:center}
+h1{font-size:clamp(28px,7vw,40px);margin:0 0 4px;font-weight:800;line-height:1.15}h2,h3{font-weight:800}
+.mut{color:var(--mut)}small{font-size:13px}.tg{margin:0 0 12px;color:var(--acc);font-weight:700}
+.notoff{background:var(--warn);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px;margin:0 auto;text-align:left}
+.modes{display:flex;gap:10px;justify-content:center;align-items:center;margin:16px 0 12px}
+.m{font:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:12px 26px;cursor:pointer;color:var(--ink);background:var(--card);border:2px solid var(--line)}.m.on{border-color:var(--acc);background:var(--soft)}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}input[type=checkbox]{width:auto}
+#nick,#sr{display:block;margin:8px auto}
+.rules{text-align:left;margin:20px auto 0;max-width:520px;font-size:15px}.rules p{margin:5px 0}
+.age{background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:800;margin-right:6px}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px;text-align:left}
+.rt{display:flex;align-items:center;gap:12px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;min-height:64px;cursor:pointer;text-align:left}.rt:hover{border-color:var(--acc)}.rt.gen{grid-column:1/-1;background:var(--soft)}
+.ra{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:none;border:0;padding:0}
+.rg{display:grid;grid-template-columns:56px 1fr 200px;gap:12px;height:calc(100dvh - 92px);min-height:480px}
+.rail{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:3px}.rail .ra{cursor:pointer;opacity:.6}.rail .ra.on{opacity:1;outline:3px solid var(--acc);outline-offset:2px}
+.mainc{display:flex;flex-direction:column;gap:10px;min-height:0}
+.rh{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800}.rh small{flex:1;font-weight:500;color:var(--mut)}
+.chip{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;min-height:36px;cursor:pointer}.chip.on{background:var(--soft);border-color:var(--acc)}.mb{display:none}
+.safe{font-size:13px;background:var(--ok);border-radius:10px;padding:8px 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.jitsi-wrap{width:100%;height:62vh;min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}.jitsi-wrap iframe{width:100%;height:100%;border:0}.tiles[hidden]{display:none}
+.vt{position:relative;height:100px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden}.vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.vt .big{font-size:26px;font-weight:800;color:#fff}
+.tag{position:absolute;left:8px;bottom:6px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:1px 7px}
+.log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.s,.y{padding:8px 13px;border-radius:14px;overflow-wrap:anywhere;max-width:82%}.s{align-self:flex-start;background:var(--bubble)}.y{align-self:flex-end;background:var(--me);color:var(--me-ink)}
+.nm{background:none;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:0}
+.sys{color:var(--mut);font-size:14px}.sys h3{margin:0 0 2px;font-size:20px;color:var(--ink)}
+.bar{display:flex;gap:8px;height:52px}.bar input{flex:1;height:100%}.snd{width:52px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-size:20px;cursor:pointer}
+.mem{padding:12px;overflow:auto;margin:0}.mem button{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:inherit;padding:5px 0;cursor:pointer;width:100%}.dt{width:9px;height:9px;border-radius:50%;background:var(--grn)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:end center;z-index:9}.sheet[hidden]{display:none}
+.sbox{background:var(--card);border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:440px;max-height:80dvh;overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.li{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:9px 16px;border-radius:12px;z-index:20;text-align:center;max-width:90vw}#toast[hidden]{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.app{padding:10px}.card{padding:16px}.rg{grid-template-columns:1fr;height:auto;gap:8px}.rail{flex-direction:row;overflow-x:auto}.rail .ra{flex:none}.mem{display:none}.mb{display:inline-block}.mainc{height:calc(100dvh - 160px);min-height:420px}.hg{grid-template-columns:1fr}.tiles{display:flex;overflow-x:auto}.vt{flex:none;width:112px;height:84px}.modes .m{flex:1;padding:12px 8px}#nick,#sr{max-width:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="0 0 64 54"><path d="M8 4h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H32L18 50V38H8a6 6 0 0 1-6-6V10A6 6 0 0 1 8 4z" fill="#8b5cf6" stroke="#fff" stroke-width="3"/><path d="M32 11l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#22d3ee"/></symbol></svg>
+<div class="app">
+<div class="top"><button class="logo" onclick="home()"><svg width="38" height="32"><use href="#eye"/></svg><span>Chismisan <b>Hub</b></span></button><div class="pill"><i></i>Demo mode</div></div>
+<main id="home" class="card">
+<h1>Chismisan Hub</h1><p class="tg">Meet. Chika. Connect.</p><div class="notoff"><b>Not official.</b> Chismisan Hub is a fan-made community. It is not affiliated with, endorsed by, or connected to ABS-CBN, Pinoy Big Brother, or any housemate.</div><h2 style="margin:16px 0 4px;font-size:22px">Pick your bias. Join the room.</h2>
+<p class="mut">Choose who you support to join their fan room, or meet everyone in General. Group chat, not 1-on-1.</p>
+<div class="modes"><button class="m t on" id="mt" onclick="sm('text')">💬 Text</button><span class="mut">or</span><button class="m v" id="mvb" onclick="sm('video')">📹 Video</button></div>
+<input id="nick" placeholder="Your nickname" maxlength="14" aria-label="Nickname" style="max-width:340px">
+<p><label><input type="checkbox" id="a18" style="width:auto"> I am 18 or older.</label></p>
+<input id="sr" placeholder="Search a name" oninput="rr()" aria-label="Search a name" style="max-width:340px"><div style="margin:4px 0"><button class="chip on" id="f-all" onclick="sf('all')">All</button> <button class="chip" id="f-Kapuso" onclick="sf('Kapuso')">Kapuso</button> <button class="chip" id="f-Kapamilya" onclick="sf('Kapamilya')">Kapamilya</button></div><small class="mut">Network labels come from public reports and can change.</small>
+<div id="grid" class="hg"></div>
+<div class="rules"><p><span class="age">18+</span><b>You must be 18 or older</b></p><p>Be respectful: no bashing, harassment, hate speech or nudity</p><p>Never share personal information</p><p class="mut" style="font-size:13px;margin-top:12px">Demo build: room chat is simulated. Video uses Jitsi group rooms.</p></div>
+</main>
+<section id="room" class="rg" hidden>
+<div class="rail" id="rail"></div>
+<div class="mainc"><div class="rh"><span id="rt"></span><small id="rc"></small><button class="chip mb" onclick="memS()">👥 Online</button><button class="chip" onclick="leave()">Leave</button></div>
+<div class="safe">🛡️ Be respectful. No bashing, harassment or hate toward housemates or fans. Click a name to report or mute. <b>Not official:</b> fan-made, not affiliated with ABS-CBN, Pinoy Big Brother or any housemate.</div>
+<div id="tiles" class="tiles" hidden></div><div id="jitsi" class="jitsi-wrap" hidden></div>
+<div class="card log" id="log" style="padding:16px"></div>
+<div class="bar" style="height:60px"><input id="ci" placeholder="Message the room…" maxlength="300" aria-label="Message" onkeydown="if(event.key==='Enter')send()"><button class="snd" onclick="send()" aria-label="Send">➤</button></div></div>
+<aside class="card mem" id="mem"></aside>
+</section></div><div id="toast" hidden></div>
+<div id="sh" class="sheet" onclick="if(event.target===this)this.hidden=true" hidden></div>
+<script>
+const $=s=>document.querySelector(s),R=Math.random,pick=a=>a[R()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const HM=["Allen Ansay","Anthony Constantino","Bela Arcal","Daniela Stranner","Eugene Reggio","Gehlee Dangca","Jeo Ong","Lans Nagal","Lexi Gonzales","Lorelaine Sañosa","Mikee Quintos","Nathan Garcia","Primo Alterado","Race Matias","Raheel Bhyria","Ronnie Pasamba","Shea Valerio","Victoria Vargas","Winwyn Marquez"];
+const NET={"Allen Ansay":"Kapuso","Anthony Constantino":"Kapuso","Bela Arcal":"Kapuso","Lans Nagal":"Kapuso","Lexi Gonzales":"Kapuso","Mikee Quintos":"Kapuso","Raheel Bhyria":"Kapuso","Ronnie Pasamba":"Kapuso","Winwyn Marquez":"Kapuso","Gehlee Dangca":"Kapamilya","Jeo Ong":"Kapamilya","Shea Valerio":"Kapamilya","Primo Alterado":"Kapamilya","Nathan Garcia":"Kapamilya","Daniela Stranner":"Kapamilya","Lorelaine Sañosa":"Kapamilya","Eugene Reggio":"Kapamilya","Victoria Vargas":"Kapamilya","Race Matias":"Kapamilya"};let flt="all";const ROOMS=[{id:"general",n:"General",f:"",g:1,c:150+(R()*300|0),i:0},...HM.map((n,i)=>({id:"h"+i,n,f:n.split(" ")[0],c:20+(R()*260|0),i:i+1,net:NET[n]}))];
+const FN=["Mika","JayR","Cams","Dennis","Aira","Bryle","Kimmy","Zed","Tin","Lance","Pia","Migo","Sam","Nicole","Rhea","Carlo","Jam","Bea"],COL=["#7c6cf0","#c2447f","#1a8aa3","#2a9461"],PAL=["#7c6cf0","#d0508f","#1f98b3"];
+const FAN=["Hi mga ka-{n}! 👋","Sino nanonood ngayon?","Kumusta kayo?","Good vibes lang tayo dito 💙❤️","Taga-saan kayo?","Support lang kay {n}!","Hello, first time ko dito!","Pa-vote tayo mamaya ha","Ang saya ng room na ‘to 😄","Welcome sa mga bago!"];
+const GEN=["Hello everyone! 👋","Sino nanonood ngayon?","Taga-saan kayo?","Anong bias niyo?","Good vibes lang tayo 💙❤️","Welcome sa mga bago!","Kumusta kayo?","Ang saya dito 😄"];
+const REPL=["Hello! 👋","Welcome sa room!","Oo nga! 😄","Haha same!","Nice, welcome!"];
+let me="",mode="text",room=null,mem=[],mute=new Set(),T=[],stream=null;
+const later=(f,ms)=>T.push(setTimeout(f,ms)),clr=()=>{T.forEach(clearTimeout);T=[]};
+const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(),bg=i=>PAL[i%3];
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function sm(m){mode=m;$("#mt").classList.toggle("on",m==="text");$("#mvb").classList.toggle("on",m==="video")}
+function rr(){const q=$("#sr").value.toLowerCase();$("#grid").innerHTML=ROOMS.filter(r=>r.g||(r.n.toLowerCase().includes(q)&&(flt==="all"||r.net===flt))).map(r=>`<button class="rt ${r.g?"gen":""}" onclick="join('${r.id}')"><span class="ra" style="background:${bg(r.i)}">${r.g?"🌐":ini(r.n)}</span><span><b>${r.g?"General":"Fans of "+esc(r.n)}</b><br><small class="mut">${r.g?"No bias · meet everyone":r.net+" · Fan room"} · ${r.c} online (demo)</small></span></button>`).join("")}
+function sf(f){flt=f;["all","Kapuso","Kapamilya"].forEach(k=>$("#f-"+k).classList.toggle("on",k===f));rr()}
+function rail(){$("#rail").innerHTML=ROOMS.map(r=>`<button class="ra ${r===room?"on":""}" style="background:${bg(r.i)}" title="${esc(r.n)}" aria-label="${esc(r.n)}" onclick="join('${r.id}',1)">${r.g?"🌐":ini(r.n)}</button>`).join("")}
+function members(){$("#mem").innerHTML=`<b>Online · ${mem.length+1}</b><button><span class="dt"></span>${esc(me)} (you)</button>`+mem.map(m=>`<button onclick="mm('${m.n}')"><span class="dt"></span>${esc(m.n)}</button>`).join("")}
+function tiles(){const t=$("#tiles");t.hidden=mode!=="video";if(t.hidden)return;t.innerHTML=`<div class="vt"><video id="lv" muted playsinline autoplay></video>${stream?"":'<span class="big">🙂</span>'}<span class="tag">You</span></div>`+mem.slice(0,5).map(m=>`<div class="vt" style="background:${bg(m.i)}"><span class="big">${ini(m.n)}</span><span class="tag">${esc(m.n)}</span></div>`).join("");if(stream)$("#lv").srcObject=stream;else $("#lv").hidden=true}
+const sc=()=>{const l=$("#log");l.scrollTop=l.scrollHeight};
+function sys(h){$("#log").insertAdjacentHTML("beforeend",`<div class="sys">${h}</div>`);sc()}
+function fm(m,t){$("#log").insertAdjacentHTML("beforeend",`<div class="s"><button class="nm" style="color:${COL[m.i%4]}" onclick="mm('${m.n}')">${esc(m.n)}</button><br>${esc(t)}</div>`);sc()}
+async function join(id,sw){
+ const n=sw?me:$("#nick").value.trim();
+ if(!n||(!sw&&!$("#a18").checked))return toast("Enter a nickname and confirm you’re 18 or older first.");
+ me=n;clr();room=ROOMS.find(r=>r.id===id);mute=new Set();
+ mem=[...FN].sort(()=>R()-.5).slice(0,6+(R()*3|0)).map(x=>({n:x,i:R()*3|0}));
+ $("#home").hidden=true;$("#room").hidden=false;
+ $("#rt").textContent=room.g?"🌐 General":"Fans of "+room.n;$("#rc").textContent="· "+(room.net?room.net+" · ":"")+room.c+" online (demo)";
+ $("#log").innerHTML="";rail();members();
+ sys(`<h3>Welcome to ${room.g?"General":"Fans of "+esc(room.n)}</h3>${room.g?"Meet fans of every housemate.":"Meet other fans of "+esc(room.f)+"."} Be respectful, and never share personal information.`);
+ if(mode==="video"){
+   const roomSlug=room.g?"pbb-chismisan-general":"pbb-chismisan-"+room.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+   $("#tiles").hidden=true;
+   $("#jitsi").hidden=false;
+   $("#jitsi").innerHTML=`<iframe allow="camera; microphone; fullscreen; display-capture; autoplay" src="https://meet.jit.si/${roomSlug}#config.prejoinPageEnabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=false&userInfo.displayName=${encodeURIComponent(me)}" title="Group video call"></iframe>`;
+   sys("Group video call opened. This is a public demo room—avoid sharing private information.");
+ } else { $("#jitsi").hidden=true; $("#jitsi").innerHTML=""; tiles(); }
+ later(tick,1200);
+}
+function tick(){if(!room)return;const a=mem.filter(m=>!mute.has(m.n));if(a.length)fm(pick(a),pick(room.g?GEN:FAN).replace("{n}",room.f));
+ if(R()<.15){const o=mem.splice(R()*mem.length|0,1)[0],nw=FN.find(x=>!mem.some(m=>m.n===x)&&x!==o.n);sys(o.n+" left the room.");mem.push({n:nw,i:R()*3|0});sys(nw+" joined the room.");members();tiles()}
+ later(tick,2500+R()*4500)}
+function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";$("#log").insertAdjacentHTML("beforeend",`<div class="y">${esc(t)}</div>`);sc();if(R()<.5){const a=mem.filter(m=>!mute.has(m.n));if(a.length)later(()=>room&&fm(pick(a),pick(REPL)),1200+R()*1800)}}
+function mm(n){$("#sh").innerHTML=`<div class="sbox"><b>${esc(n)}</b><button class="li" onclick="$('#sh').hidden=true;toast('Report sent. Moderators will review it.')">🚩 Report</button><button class="li" onclick="mute.add('${n}');$('#sh').hidden=true;toast('${n} muted.')">🔇 Mute</button><button class="li" onclick="$('#sh').hidden=true">Cancel</button></div>`;$("#sh").hidden=false}
+function leave(){clr();room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#jitsi").hidden=true;$("#jitsi").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
+const home=leave;
+function memS(){$("#sh").innerHTML=`<div class="sbox"><b>Online · ${mem.length+1}</b>${mem.map(m=>`<button class="li" onclick="mm('${m.n}')">● ${esc(m.n)}</button>`).join("")}</div>`;$("#sh").hidden=false}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sh").hidden=true});
+rr();
+</script></body></html>
