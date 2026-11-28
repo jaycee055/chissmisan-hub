@@ -32,7 +32,7 @@ input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(
 .rh{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800}.rh small{flex:1;font-weight:500;color:var(--mut)}
 .chip{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;min-height:36px;cursor:pointer}.chip.on{background:var(--soft);border-color:var(--acc)}.mb{display:none}
 .safe{font-size:13px;background:var(--ok);border-radius:10px;padding:8px 10px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.jitsi-wrap{width:100%;height:62vh;min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}.jitsi-wrap iframe{width:100%;height:100%;border:0}.tiles[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.daily-wrap{width:100%;height:62vh;min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}.daily-wrap iframe{width:100%;height:100%;border:0}.tiles[hidden]{display:none}
 .vt{position:relative;height:100px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden}.vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.vt .big{font-size:26px;font-weight:800;color:#fff}
 .tag{position:absolute;left:8px;bottom:6px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:1px 7px}
 .log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div class="rail" id="rail"></div>
 <div class="mainc"><div class="rh"><span id="rt"></span><small id="rc"></small><button class="chip mb" onclick="memS()">👥 Online</button><button class="chip" onclick="leave()">Leave</button></div>
 <div class="safe">🛡️ Be respectful. No bashing, harassment or hate toward housemates or fans. Click a name to report or mute. <b>Not official:</b> fan-made, not affiliated with ABS-CBN, Pinoy Big Brother or any housemate.</div>
-<div id="tiles" class="tiles" hidden></div><div id="jitsi" class="jitsi-wrap" hidden></div>
+<div id="tiles" class="tiles" hidden></div><div id="daily" class="daily-wrap" hidden></div>
 <div class="card log" id="log" style="padding:16px"></div>
 <div class="bar" style="height:60px"><input id="ci" placeholder="Message the room…" maxlength="300" aria-label="Message" onkeydown="if(event.key==='Enter')send()"><button class="snd" onclick="send()" aria-label="Send">➤</button></div></div>
 <aside class="card mem" id="mem"></aside>
@@ -106,10 +106,11 @@ async function join(id,sw){
  sys("<h3>Welcome to "+(room.g?"General":"Fans of "+esc(room.n))+"</h3>Live guest room. Be respectful and never share personal information.");
  if(mode==="video"){
    const roomSlug=room.g?"pbb-chismisan-general":"pbb-chismisan-"+room.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-   $("#tiles").hidden=true;$("#jitsi").hidden=false;
-   $("#jitsi").innerHTML='<iframe allow="camera; microphone; fullscreen; display-capture; autoplay" src="https://meet.jit.si/'+roomSlug+'#config.prejoinPageEnabled=false&config.startWithAudioMuted=false&config.startWithVideoMuted=false&userInfo.displayName='+encodeURIComponent(me)+'" title="Group video call"></iframe>';
-   sys("Group video is provided by Jitsi. Rooms are public; avoid private information.");
- }else{$("#jitsi").hidden=true;$("#jitsi").innerHTML="";tiles()}
+   $("#tiles").hidden=true;$("#daily").hidden=false;
+   const DAILY_DOMAIN="YOUR_DAILY_DOMAIN";
+   $("#daily").innerHTML=DAILY_DOMAIN==="YOUR_DAILY_DOMAIN"?'<div style="color:white;padding:24px;text-align:center">Daily video setup needed.<br><small>Set your Daily domain in the website code.</small></div>':'<iframe allow="camera; microphone; fullscreen; display-capture; autoplay" src="https://'+DAILY_DOMAIN+'.daily.co/'+roomSlug+'?t='+encodeURIComponent(me)+'" title="Group video call"></iframe>';
+   sys("Group video is powered by Daily. Use a nickname and avoid sharing private information.");
+ }else{$("#daily").hidden=true;$("#daily").innerHTML="";tiles()}
  const roomId=room.id;
  const {data:msgs,error}=await sb.from("room_messages").select("*").eq("room_id",roomId).order("created_at",{ascending:true}).limit(100);
  if(error){sys("Connection error: "+esc(error.message));return}
@@ -121,7 +122,7 @@ function tick(){}
 async function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.value="";const {error}=await sb.from("room_messages").insert({room_id:room.id,guest_id:guestId,nickname:me,body:t});if(error){toast("Message failed to send.");i.value=t}}
 async function reportUser(n){if(!room)return;const {error}=await sb.from("room_reports").insert({room_id:room.id,reporter_guest_id:guestId,reported_nickname:n,reason:"User report"});toast(error?"Report could not be sent.":"Report submitted.");$("#sh").hidden=true}
 function mm(n){$("#sh").innerHTML=`<div class="sbox"><b>${esc(n)}</b><button class="li" onclick="$('#sh').hidden=true;reportUser('${n}')">🚩 Report</button><button class="li" onclick="mute.add('${n}');$('#sh').hidden=true;toast('${n} muted.')">🔇 Mute</button><button class="li" onclick="$('#sh').hidden=true">Cancel</button></div>`;$("#sh").hidden=false}
-async function leave(){clr();$("#statusText").textContent="Ready";if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#jitsi").hidden=true;$("#jitsi").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
+async function leave(){clr();$("#statusText").textContent="Ready";if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#daily").hidden=true;$("#daily").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
 const home=leave;\nfunction setTheme(v){document.documentElement.dataset.theme=v==="system"?"":v;localStorage.setItem("chismisan_theme",v)}\n(()=>{const v=localStorage.getItem("chismisan_theme")||"system";$("#themeSelect").value=v;setTheme(v)})();
 function memS(){$("#sh").innerHTML=`<div class="sbox"><b>Online · ${mem.length+1}</b>${mem.map(m=>`<button class="li" onclick="mm('${m.n}')">● ${esc(m.n)}</button>`).join("")}</div>`;$("#sh").hidden=false}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sh").hidden=true});
