@@ -132,7 +132,9 @@ async function send(){const i=$("#ci"),t=i.value.trim();if(!t||!room)return;i.va
 async function reportUser(n){if(!room)return;const {error}=await sb.from("room_reports").insert({room_id:room.id,reporter_guest_id:guestId,reported_nickname:n,reason:"User report"});toast(error?"Report could not be sent.":"Report submitted.");$("#sh").hidden=true}
 function mm(n){$("#sh").innerHTML=`<div class="sbox"><b>${esc(n)}</b><button class="li" onclick="$('#sh').hidden=true;reportUser('${n}')">🚩 Report</button><button class="li" onclick="mute.add('${n}');$('#sh').hidden=true;toast('${n} muted.')">🔇 Mute</button><button class="li" onclick="$('#sh').hidden=true">Cancel</button></div>`;$("#sh").hidden=false}
 async function leave(){clr();$("#statusText").textContent="Ready";if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}room=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}leaveVideo();$("#daily").hidden=true;$("#daily").innerHTML="";$("#room").hidden=true;$("#home").hidden=false}
-const home=leave;\nfunction setTheme(v){document.documentElement.dataset.theme=v==="system"?"":v;localStorage.setItem("chismisan_theme",v)}\n(()=>{const v=localStorage.getItem("chismisan_theme")||"system";$("#themeSelect").value=v;setTheme(v)})();
+const home=leave;
+function setTheme(v){document.documentElement.dataset.theme=v==="system"?"":v;localStorage.setItem("chismisan_theme",v)}
+(()=>{const v=localStorage.getItem("chismisan_theme")||"system";$("#themeSelect").value=v;setTheme(v)})();
 function memS(){$("#sh").innerHTML=`<div class="sbox"><b>Online · ${mem.length+1}</b>${mem.map(m=>`<button class="li" onclick="mm('${m.n}')">● ${esc(m.n)}</button>`).join("")}</div>`;$("#sh").hidden=false}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sh").hidden=true});
 rr();
